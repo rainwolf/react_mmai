@@ -22,4 +22,14 @@ extern "C"  {
 		// int newMove = ai.getMove(moves, numMoves);
 		return newMove;
 	}
+
+	// Same as getAIMove (identical return value) but also writes the search
+	// score (bscr) to *outScore. openingBook == 0 really disables the book.
+	EMSCRIPTEN_KEEPALIVE int getAIMoveEval(int game, int level, int openingBook, int *moves, int numMoves, int *outScore) {
+		CAi ai(game, level, openingBook);
+		ai.setNoBook(openingBook == 0);
+		int newMove = ai.getMove(moves, numMoves);
+		*outScore = ai.score();
+		return newMove;
+	}
 }

@@ -442,6 +442,7 @@ int CAi::getMove(int *moves, int count) {
 	// second, idempotent reset() (the ctor already called it and nothing ran in
 	// between) that consumes no rand() draws, so the goldens are unchanged.
 	reset();
+	if (noBook) obfl = 0;   // set only by getAIMoveEval(openingBook==0); default false => unchanged
 	for(int i = 0; i < count; i++) {
 		addMove(moves[i], i+1);
 	}
