@@ -181,6 +181,12 @@ protected:
 public:
 	int getMove(int *moves, int count);
 
+	// Search score (bscr) of the last getMove(); used by getAIMoveEval.
+	int score() const { return bscr; }
+	// When true, getMove() disables the opening book. Never set by getAIMove.
+	void setNoBook(bool b) { noBook = b; }
+	bool noBook = false;
+
 	// True unless the ctor failed to open one of pente.tbl / pente.scs /
 	// opngbk.pen under filesDir (in which case the corresponding table(s)
 	// are left uninitialized and the engine may misbehave). Behavior is
